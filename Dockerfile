@@ -7,7 +7,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
  && useradd --create-home --uid 10001 keepsake
 COPY dist/release/keep-linux-x64 dist/release/keep-linux-arm64 /tmp/
 RUN if [ "$TARGETARCH" = "arm64" ]; then mv /tmp/keep-linux-arm64 /usr/local/bin/keep; else mv /tmp/keep-linux-x64 /usr/local/bin/keep; fi \
- && rm -f /tmp/keep-linux-* && chmod +x /usr/local/bin/keep
+ && rm -f /tmp/keep-linux-* && chmod +x /usr/local/bin/keep \
+ && mkdir -p /data && chown keepsake:keepsake /data
 USER keepsake
 ENV KEEPSAKE_HOME=/data KEEPSAKE_HOST=0.0.0.0 KEEPSAKE_PORT=4340 KEEPSAKE_CONTAINER=1
 VOLUME /data

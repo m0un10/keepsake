@@ -1,6 +1,6 @@
 {
   "name": "keepsake",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Keep your own copy of what you saved, liked and said on the services you use. One binary, one archive, one web page.",
   "license": "MIT",
   "type": "module",
