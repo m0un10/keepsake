@@ -28,6 +28,7 @@ export interface SourceStatus {
 export function scheduleOf(source: SourceDef, mode: SourceMode): string {
   const override = loadConfig().sources[source.id]?.schedule;
   if (mode === 'legacy') return `import daily ${importTime(source)}`;
+  if (mode === 'off') return '-';
   if (override === 'off') return 'by hand';
   const at = override ?? source.schedule?.daily;
   return at ? `daily ${at}` : 'by hand';
