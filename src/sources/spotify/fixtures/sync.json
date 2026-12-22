@@ -1,0 +1,178 @@
+{
+  "GET /v1/me/tracks?offset=0&limit=50": {
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "added_at": "2026-01-02T00:00:00Z",
+          "track": {
+            "type": "track",
+            "id": "t1",
+            "name": "Morning Song",
+            "uri": "spotify:track:t1",
+            "artists": [
+              {
+                "id": "a-Ada",
+                "name": "Ada"
+              }
+            ],
+            "album": {
+              "id": "al1",
+              "name": "Dawn",
+              "album_type": "album",
+              "release_date": "2019-05-01",
+              "images": [
+                {
+                  "url": "https://i.example/al1.jpg",
+                  "width": 640
+                }
+              ]
+            },
+            "duration_ms": 200000,
+            "explicit": false,
+            "track_number": 1,
+            "disc_number": 1,
+            "external_ids": {
+              "isrc": "ISRCt1"
+            }
+          }
+        },
+        {
+          "added_at": "2025-12-01T00:00:00Z",
+          "track": {
+            "type": "track",
+            "id": "t2",
+            "name": "Evening Song",
+            "uri": "spotify:track:t2",
+            "artists": [
+              {
+                "id": "a-Bo",
+                "name": "Bo"
+              }
+            ],
+            "album": {
+              "id": "al2",
+              "name": "Dusk",
+              "album_type": "album",
+              "release_date": "2020-06-01",
+              "images": [
+                {
+                  "url": "https://i.example/al2.jpg",
+                  "width": 640
+                }
+              ]
+            },
+            "duration_ms": 200000,
+            "explicit": false,
+            "track_number": 1,
+            "disc_number": 1,
+            "external_ids": {
+              "isrc": "ISRCt2"
+            }
+          }
+        }
+      ],
+      "total": 2
+    }
+  },
+  "GET /v1/me/playlists?offset=0&limit=50": {
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": "p1",
+          "name": "Quiet",
+          "description": "calm",
+          "owner": {
+            "id": "me",
+            "display_name": "Me"
+          },
+          "public": false,
+          "collaborative": false,
+          "snapshot_id": "snap1",
+          "items": {
+            "total": 2
+          },
+          "images": []
+        }
+      ],
+      "total": 1
+    }
+  },
+  "GET /v1/playlists/p1/items?offset=0&limit=100": {
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "added_at": "2025-01-01T00:00:00Z",
+          "item": {
+            "type": "track",
+            "id": "t2",
+            "name": "Evening Song",
+            "uri": "spotify:track:t2",
+            "artists": [
+              {
+                "id": "a-Bo",
+                "name": "Bo"
+              }
+            ],
+            "album": {
+              "id": "al2",
+              "name": "Dusk",
+              "album_type": "album",
+              "release_date": "2020-06-01",
+              "images": [
+                {
+                  "url": "https://i.example/al2.jpg",
+                  "width": 640
+                }
+              ]
+            },
+            "duration_ms": 200000,
+            "explicit": false,
+            "track_number": 1,
+            "disc_number": 1,
+            "external_ids": {
+              "isrc": "ISRCt2"
+            }
+          }
+        },
+        {
+          "added_at": "2025-01-01T00:00:00Z",
+          "item": {
+            "type": "track",
+            "id": "t3",
+            "name": "Night Song",
+            "uri": "spotify:track:t3",
+            "artists": [
+              {
+                "id": "a-Ada",
+                "name": "Ada"
+              }
+            ],
+            "album": {
+              "id": "al1",
+              "name": "Dawn",
+              "album_type": "album",
+              "release_date": "2019-05-01",
+              "images": [
+                {
+                  "url": "https://i.example/al1.jpg",
+                  "width": 640
+                }
+              ]
+            },
+            "duration_ms": 200000,
+            "explicit": false,
+            "track_number": 1,
+            "disc_number": 1,
+            "external_ids": {
+              "isrc": "ISRCt3"
+            }
+          }
+        }
+      ],
+      "total": 2
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# keepsake as a container (API-token sources and the viewer). On a desktop
+# machine whose sources read browser cookies, install the binary instead.
+#   docker compose up -d     then: docker compose exec keepsake keep init
+services:
+  keepsake:
+    image: ghcr.io/m0un10/keepsake:latest
+    restart: unless-stopped
+    volumes:
+      - keepsake-data:/data
+    expose:
+      - "4340"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:4340/healthz"]
+      interval: 30s
+volumes:
+  keepsake-data:

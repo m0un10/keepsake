@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Claude">
+  <rect width="64" height="64" fill="#F0EEE6"/>
+  <g fill="#D97757">
+    <path d="M30.2 32.4 31.2 11.5a.8.8 0 0 1 1.6 0l1 20.9z"/>
+    <path d="M30.2 32.4 31.2 15a.8.8 0 0 1 1.6 0l1 17.4z" transform="rotate(37 32 32)"/>
+    <path d="M30.2 32.4 31.2 13a.8.8 0 0 1 1.6 0l1 19.4z" transform="rotate(71 32 32)"/>
+    <path d="M30.2 32.4 31.2 16.5a.8.8 0 0 1 1.6 0l1 15.9z" transform="rotate(104 32 32)"/>
+    <path d="M30.2 32.4 31.2 12a.8.8 0 0 1 1.6 0l1 20.4z" transform="rotate(142 32 32)"/>
+    <path d="M30.2 32.4 31.2 14.5a.8.8 0 0 1 1.6 0l1 17.9z" transform="rotate(178 32 32)"/>
+    <path d="M30.2 32.4 31.2 11.8a.8.8 0 0 1 1.6 0l1 20.6z" transform="rotate(215 32 32)"/>
+    <path d="M30.2 32.4 31.2 17a.8.8 0 0 1 1.6 0l1 15.4z" transform="rotate(249 32 32)"/>
+    <path d="M30.2 32.4 31.2 13.5a.8.8 0 0 1 1.6 0l1 18.9z" transform="rotate(288 32 32)"/>
+    <!-- the ray that did not get the memo -->
+    <path d="M30.2 30 31.2 18a.8.8 0 0 1 1.6 0l1 12z" transform="rotate(322 32 32) translate(2.5 -3.5) rotate(13 32 24)"/>
+  </g>
+</svg>

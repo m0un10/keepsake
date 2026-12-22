@@ -1,0 +1,27 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.0
+      - run: bun install --frozen-lockfile
+      - run: bun run registry:check
+      - run: bun run typecheck
+      - run: bun test
+      - name: compiled binary has FTS5 and serves under a base path
+        run: |
+          bun run build
+          export KEEPSAKE_HOME="$(mktemp -d)"
+          ./dist/keep search anything --json   # opens and migrates the archive: creates the FTS5 table
+          KEEPSAKE_BASE_PATH=/archive ./dist/keep serve --port 4399 --no-schedule &
+          sleep 2
+          curl -fsS http://127.0.0.1:4399/archive/healthz
+          curl -fsS http://127.0.0.1:4399/archive/ | grep -q 'href="/archive/feed"'

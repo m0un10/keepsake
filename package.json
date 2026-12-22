@@ -1,0 +1,26 @@
+{
+  "name": "keepsake",
+  "version": "0.1.0",
+  "description": "Keep your own copy of what you saved, liked and said on the services you use. One binary, one archive, one web page.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "bin": { "keep": "src/main.ts" },
+  "scripts": {
+    "dev": "bun src/main.ts",
+    "start": "bun src/main.ts serve",
+    "build": "bun run registry && bun build --compile --minify src/main.ts --outfile dist/keep",
+    "registry": "bun scripts/gen-registry.ts",
+    "registry:check": "bun scripts/gen-registry.ts --check",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "release:build": "bun scripts/build-release.ts"
+  },
+  "dependencies": {
+    "commander": "^14.0.3"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.0",
+    "typescript": "^5.9.3"
+  }
+}
